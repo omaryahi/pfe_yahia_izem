@@ -1,0 +1,36 @@
+# Python virtual environments
+venv/
+venv_*/
+tf-env/
+.venv/
+env/
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# Nested upstream Git repositories (avoid broken gitlinks)
+ids/dnp3/pydnp3_source/
+flask-coreui/
+
+# Environment & secrets
+.env
+.env.*
+!env.sample
+!.env.sample
+
+# Logs & temporary files
+*.log
+*.tmp
+*.swp
+
+# IDE & OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

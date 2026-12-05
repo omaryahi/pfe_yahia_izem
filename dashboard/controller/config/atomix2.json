@@ -1,0 +1,29 @@
+{
+  "cluster": {
+    "clusterId": "onos",
+    "node": {
+      "id": "10.0.1.12",
+      "address": "10.0.1.12:5679"
+    },
+    "discovery": {
+      "type": "bootstrap",
+      "nodes": [
+        {"id": "10.0.1.11", "address": "10.0.1.11:5679"},
+        {"id": "10.0.1.12", "address": "10.0.1.12:5679"},
+        {"id": "10.0.1.13", "address": "10.0.1.13:5679"}
+      ]
+    }
+  },
+  "managementGroup": {
+    "type": "raft",
+    "partitions": 1,
+    "members": ["10.0.1.11", "10.0.1.12", "10.0.1.13"]
+  },
+  "partitionGroups": {
+    "raft": {
+      "type": "raft",
+      "partitions": 3,
+      "members": ["10.0.1.11", "10.0.1.12", "10.0.1.13"]
+    }
+  }
+}

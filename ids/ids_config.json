@@ -1,0 +1,21 @@
+{
+  "interfaces": ["wlp0s20f3"],
+
+  "models": {
+    "modbus": {
+      "model": "/home/omar/Desktop/onos/ids/models/modbus.keras",
+      "onos": ["http://localhost:8181", "http://localhost:8182"]
+    },
+    "dnp3": {
+      "model": "/home/omar/Desktop/onos/ids/models/dnp3.keras",
+      "scaler": "/home/omar/Desktop/onos/ids/scaller/scaler_dnp3.pkl",
+      "onos": ["http://localhost:8182", "http://localhost:8181"]
+    },
+    "iec104": {
+      "model": "/home/omar/Desktop/onos/ids/models/iec104.keras",
+      "scaler": "/home/omar/Desktop/onos/ids/scaller/scaler_iec104.pkl",
+      "onos": ["http://localhost:8183", "http://localhost:8182", "http://localhost:8181"]
+    }
+  }
+}
+

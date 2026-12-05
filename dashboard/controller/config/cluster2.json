@@ -1,0 +1,18 @@
+{
+  "name": "onos",
+  "node": {
+    "id": "onos2",
+    "ip": "10.0.1.22",
+    "port": 9680
+  },
+  "controller": [
+    { "id": "onos1", "ip": "10.0.1.21", "port": 9680 },
+    { "id": "onos2", "ip": "10.0.1.22", "port": 9680 },
+    { "id": "onos3", "ip": "10.0.1.23", "port": 9680 }
+  ],
+  "storage": [
+    { "id": "atomix1", "ip": "10.0.1.11", "port": 5679 },
+    { "id": "atomix2", "ip": "10.0.1.12", "port": 5679 },
+    { "id": "atomix3", "ip": "10.0.1.13", "port": 5679 }
+  ]
+}

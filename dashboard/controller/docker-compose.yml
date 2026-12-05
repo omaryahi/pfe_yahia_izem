@@ -1,0 +1,109 @@
+version: '3.8'
+
+services:
+
+  # ==========================================
+  # ATOMIX CLUSTER (Distributed State Store)
+  # ==========================================
+  atomix1:
+    image: atomix/atomix:3.1.5
+    container_name: atomix1
+    networks:
+      onos-net:
+        ipv4_address: 10.0.1.11
+    volumes:
+      - ./config:/root/config
+    command: ["atomix-agent", "-c", "/root/config/atomix1.json"]
+
+  atomix2:
+    image: atomix/atomix:3.1.5
+    container_name: atomix2
+    networks:
+      onos-net:
+        ipv4_address: 10.0.1.12
+    volumes:
+      - ./config:/root/config
+    command: ["atomix-agent", "-c", "/root/config/atomix2.json"]
+
+  atomix3:
+    image: atomix/atomix:3.1.5
+    container_name: atomix3
+    networks:
+      onos-net:
+        ipv4_address: 10.0.1.13
+    volumes:
+      - ./config:/root/config
+    command: ["atomix-agent", "-c", "/root/config/atomix3.json"]
+
+  # ==========================================
+  # ONOS CLUSTER (Controller Nodes)
+  # ==========================================
+  onos1:
+    image: onosproject/onos:2.5.0
+    container_name: onos1
+    depends_on:
+      - atomix1
+      - atomix2
+      - atomix3
+    networks:
+      onos-net:
+        ipv4_address: 10.0.1.21
+    ports:
+      - "8181:8181"
+      - "8101:8101"
+      - "6633:6633"
+      - "6653:6653"
+    environment:
+      ONOS_APPS: "drivers,openflow,fwd,proxyarp,lldpprovider,hostprovider,gui2"
+    volumes:
+      - ./config/cluster1.json:/root/onos/config/cluster.json
+
+  onos2:
+    image: onosproject/onos:2.5.0
+    container_name: onos2
+    depends_on:
+      - atomix1
+      - atomix2
+      - atomix3
+    networks:
+      onos-net:
+        ipv4_address: 10.0.1.22
+    ports:
+      - "8182:8181"
+      - "8102:8101"
+      - "6634:6633"
+      - "6645:6653"
+    environment:
+      ONOS_APPS: "drivers,openflow,fwd,proxyarp,lldpprovider,hostprovider,gui2"
+    volumes:
+      - ./config/cluster2.json:/root/onos/config/cluster.json
+
+  onos3:
+    image: onosproject/onos:2.5.0
+    container_name: onos3
+    depends_on:
+      - atomix1
+      - atomix2
+      - atomix3
+    networks:
+      onos-net:
+        ipv4_address: 10.0.1.23
+    ports:
+      - "8183:8181"
+      - "8103:8101"
+      - "6635:6633"
+      - "6655:6653"
+    environment:
+      ONOS_APPS: "drivers,openflow,fwd,proxyarp,lldpprovider,hostprovider,gui2"
+    volumes:
+      - ./config/cluster3.json:/root/onos/config/cluster.json
+
+# ==========================================
+# CUSTOM NETWORK
+# ==========================================
+networks:
+  onos-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.0.1.0/24
